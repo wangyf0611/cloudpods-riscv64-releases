@@ -82,7 +82,9 @@ jobs:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -Eeuo pipefail
-          bundle_image=ghcr.io/yinjiayi/cloudpods-rpm-build:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}
+          publish_owner=${GITHUB_REPOSITORY_OWNER,,}
+          [[ ${publish_owner} =~ ^[a-z0-9][a-z0-9_.-]*$ ]]
+          bundle_image=ghcr.io/${publish_owner}/cloudpods-rpm-build:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}
           printf '%s' "${GHCR_TOKEN}" | buildah login ghcr.io \
             --username "${GITHUB_ACTOR}" --password-stdin
           buildah bud \

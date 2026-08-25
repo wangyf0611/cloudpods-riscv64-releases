@@ -88,7 +88,7 @@ jobs:
             cp pages/rpm-index.html \
               site/rpm/openEuler/24.03-LTS-SP3/riscv64/index.html
           fi
-          release_base=https://github.com/yinjiayi/cloudpods-riscv64-releases/releases/download/${CLOUDPODS_SOURCE_ASSET_TAG}
+          release_base=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/${CLOUDPODS_SOURCE_ASSET_TAG}
           install -d -m 0755 site/source-assets
           source_assets=(
             "${CLOUDPODS_SOURCE_ARCHIVE}"

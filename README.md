@@ -131,6 +131,14 @@ KubeServer binary again from the final runtime image.
 The workflows use the repository-scoped `GITHUB_TOKEN`; no personal access
 token is stored in repository secrets.
 
+Workflow **publishing destinations** are derived from the repository that runs
+the workflow: GHCR outputs use the lowercase `github.repository_owner`, and
+release downloads that refer back to this repository use
+`GITHUB_SERVER_URL/GITHUB_REPOSITORY`. This allows a fork to test publishing
+without writing to the original owner's packages or releases. Pinned source
+inputs and provenance labels remain unchanged; fork ownership does not change
+which audited source commit or base image is consumed.
+
 ## Offline image recovery
 
 Public GHCR images can be converted to a checksum-verified OCI archive on a

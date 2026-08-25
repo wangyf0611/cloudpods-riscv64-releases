@@ -83,7 +83,9 @@ jobs:
         run: |
           set -Eeuo pipefail
           source "${RELEASE_SOURCE_ROOT}/versions.env"
-          image=ghcr.io/yinjiayi/ocboot:${OCBOOT_VERSION}
+          publish_owner=${GITHUB_REPOSITORY_OWNER,,}
+          [[ ${publish_owner} =~ ^[a-z0-9][a-z0-9_.-]*$ ]]
+          image=ghcr.io/${publish_owner}/ocboot:${OCBOOT_VERSION}
           verifier=ocboot-image-verifier-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}
           cleanup() {
             buildah rm "${verifier}" >/dev/null 2>&1 || true
@@ -140,9 +142,11 @@ jobs:
           source versions.env
           command -v jq
           command -v skopeo
+          publish_owner=${GITHUB_REPOSITORY_OWNER,,}
+          [[ ${publish_owner} =~ ^[a-z0-9][a-z0-9_.-]*$ ]]
           metadata=$(skopeo inspect --no-creds \
             --override-os linux --override-arch riscv64 \
-            "docker://ghcr.io/yinjiayi/ocboot:${OCBOOT_VERSION}")
+            "docker://ghcr.io/${publish_owner}/ocboot:${OCBOOT_VERSION}")
           test "$(jq -r .Architecture <<<"${metadata}")" = riscv64
           test "$(jq -r '.Labels["org.opencontainers.image.revision"] // ""' \
             <<<"${metadata}")" = "${OCBOOT_SOURCE_COMMIT}"
